@@ -3297,6 +3297,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 846757928}
     - target: {fileID: 7837761434569127572, guid: 3c0166688e9aeb640a3de9bc31154349, type: 3}
+      propertyPath: scoreUI
+      value: 
+      objectReference: {fileID: 376266908}
+    - target: {fileID: 7837761434569127572, guid: 3c0166688e9aeb640a3de9bc31154349, type: 3}
       propertyPath: _deathWall
       value: 
       objectReference: {fileID: 1859940435}

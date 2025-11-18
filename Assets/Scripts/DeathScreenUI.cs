@@ -31,12 +31,14 @@ public class DeathScreenUI : MonoBehaviour
 
     private void OnEnable()
     {
-         Cursor.lockState = CursorLockMode.None;
+
     }
 
     //Need to get distnace and time from player. Maybe time in UI but distance tied to player x position
     public void GameOver(float distance, float time)
     {
+        Cursor.lockState = CursorLockMode.None;
+        Cursor.visible = true;
         ShowDeathScreen();
         Time.timeScale = 0f;
         distanceText.text = distance.ToString("0");

@@ -85,6 +85,6 @@ public class ScoreUI : MonoBehaviour
 
     public void StartStopTimer()
     {
-        startTimer = !startTimer;
+        startTimer = true;
     }
 }

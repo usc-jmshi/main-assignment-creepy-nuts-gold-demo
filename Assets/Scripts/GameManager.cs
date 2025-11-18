@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SocialPlatforms.Impl;
 
 public class GameManager: MonoBehaviour {
   public static GameManager Instance { get; private set; }
@@ -12,6 +13,8 @@ public class GameManager: MonoBehaviour {
   //Variables to show score
   [SerializeField]
   private UIScoreData uIScoreData;
+  [SerializeField]
+  private ScoreUI scoreUI;
   private float distance;
   private float time;
 
@@ -27,7 +30,7 @@ public class GameManager: MonoBehaviour {
     if (uIScoreData.TryGetComponent<UIScoreData>(out UIScoreData _))
     {
       distance = uIScoreData.GetComponent<UIScoreData>().maxDistance;
-      time = uIScoreData.GetComponent<UIScoreData>().time;
+      time = scoreUI.GetComponent<ScoreUI>().time;
     }
     DeathScreenUI.Instance.GameOver(distance, time);
   }
@@ -65,8 +68,22 @@ public class GameManager: MonoBehaviour {
       _deathWall.Reset();
     CollectibleManager.Instance.Reset();
 
+    uIScoreData.distance = 0;
+    uIScoreData.maxDistance = 0;
+    uIScoreData.time = 0;
+
+    scoreUI.distance = 0;
+    scoreUI.maxDistance = 0;
+    scoreUI.time = 0;
+
+    scoreUI.startTimer = false;
+
+    
+
     distance = 0;
     time = 0;
+
+
       
     }
 
