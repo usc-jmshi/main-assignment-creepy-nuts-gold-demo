@@ -65,7 +65,7 @@ Camera:
     width: 1
     height: 1
   near clip plane: 0.3
-  far clip plane: 100
+  far clip plane: 1000
   field of view: 60
   orthographic: 0
   orthographic size: 5
@@ -226,6 +226,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cb8f707f59d97ae40ab2075125c69d34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  startMoveSpeed: 5
+  maxMoveSpeed: 10
+  moveAccelerateRate: 0.5
+  _currentMoveSpeed: 0
   _pitchTransform: {fileID: 3842571888312680111}
 --- !u!114 &4697932830486046811
 MonoBehaviour:
