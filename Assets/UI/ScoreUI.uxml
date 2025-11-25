@@ -3,14 +3,27 @@
 
     <ui:VisualElement name="score-container">
 
-        <ui:VisualElement class="score-row">
-            <ui:Label name="distance-label" text="Distance" />
-            <ui:Label name="distance-value" text="0" />
-        </ui:VisualElement>
+        <!-- THREE COLUMNS: Wall | Distance | Time -->
+        <ui:VisualElement class="score-row" style="justify-content: space-between; flex-direction: row; width: 100%;">
 
-        <ui:VisualElement class="score-row">
-            <ui:Label name="time-label" text="Time" />
-            <ui:Label name="time-value" text="0.00" />
+            <!-- WALL DIST -->
+            <ui:VisualElement style="flex-direction: column; width: 33%;">
+                <ui:Label name="wall-label" text="Wall" />
+                <ui:Label name="wall-value" text="0" />
+            </ui:VisualElement>
+
+            <!-- DISTANCE TRAVELED -->
+            <ui:VisualElement style="flex-direction: column; width: 33%;">
+                <ui:Label name="distance-label" text="Dist" />
+                <ui:Label name="distance-value" text="0" />
+            </ui:VisualElement>
+
+            <!-- TIME -->
+            <ui:VisualElement style="flex-direction: column; width: 33%;">
+                <ui:Label name="time-label" text="Time" />
+                <ui:Label name="time-value" text="0.00" />
+            </ui:VisualElement>
+
         </ui:VisualElement>
 
     </ui:VisualElement>

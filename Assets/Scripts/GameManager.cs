@@ -72,7 +72,7 @@ public class GameManager: MonoBehaviour {
     uIScoreData.maxDistance = 0;
     uIScoreData.time = 0;
 
-    scoreUI.distance = 0;
+    scoreUI.distanceTraveled = 0;
     scoreUI.maxDistance = 0;
     scoreUI.time = 0;
 
