@@ -23,7 +23,7 @@ public class FogRechargeCollector : MonoBehaviour, Collectible
       CollectibleManager.Instance.health = CollectibleManager.Instance.maxHP;
     }
 
-    PlayerController.Instance.GiveDash(1);
+    
     }
 
     public void OnEffect()
