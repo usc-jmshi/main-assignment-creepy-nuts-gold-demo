@@ -44,16 +44,6 @@ public class EnemyCollectible : MonoBehaviour, Collectible
     // Update is called once per frame
     void Update()
     {
-        if(Vector3.Distance(this.transform.position, CollectibleManager.Instance.player.transform.position) <= detectableDistance)
-        {
-            GetComponent<MeshRenderer>().material.color = Color.black;
-        }
-        else
-        {
-            GetComponent<MeshRenderer>().material.color = Color.white;
-        }
-
-
         transform.position += speed * Time.deltaTime * moveDir * Vector3.right;
     }
 

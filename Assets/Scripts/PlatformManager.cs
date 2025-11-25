@@ -35,7 +35,14 @@ public class PlatformManager: MonoBehaviour {
         {
             if(Random.value <= 0.8f)
             {
-                CollectibleManager.Instance.CreateCollectible(0, platform.transform.position + Vector3.up * 0.5f);
+                if(Random.value <= 0.6f)
+                {
+                    CollectibleManager.Instance.CreateCollectible(0, platform.transform.position + Vector3.up * 0.5f);
+                }
+                else
+                {
+                    CollectibleManager.Instance.CreateCollectible(2, platform.transform.position + Vector3.up * 0.5f);
+                } 
             }
             else
             {
