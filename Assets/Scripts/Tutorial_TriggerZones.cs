@@ -33,6 +33,7 @@ public class Tutorial_TriggerZones : MonoBehaviour
             return;
         }
         if (_deathWall != null){
+            _deathWall._speed = 1f;
             _deathWall.Moving = true;
         }
     }

@@ -3504,6 +3504,8 @@ MonoBehaviour:
   maxSpeed: 6
   speedIncreaseRate: 0.15
   startSpeed: 2.5
+  maxFarDistance: 100
+  player: {fileID: 1157758158}
 --- !u!1 &596816921
 GameObject:
   m_ObjectHideFlags: 0
@@ -8943,7 +8945,7 @@ MonoBehaviour:
   _deathWall: {fileID: 575582023}
   _playerController: {fileID: 2008001582}
   _startTransform: {fileID: 1614707437}
-  uIScoreData: {fileID: 93247773}
+  scoreUI: {fileID: 0}
   spawn: {fileID: 550993538}
 --- !u!1001 &1699398327
 PrefabInstance:

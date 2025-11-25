@@ -2009,6 +2009,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 429771650}
     - target: {fileID: 6805499034942833348, guid: ece9da2c1071340089118960b437c871, type: 3}
+      propertyPath: deathWall
+      value: 
+      objectReference: {fileID: 1859940430}
+    - target: {fileID: 6805499034942833348, guid: ece9da2c1071340089118960b437c871, type: 3}
       propertyPath: startPlatform
       value: 
       objectReference: {fileID: 1740113398}
@@ -2790,6 +2794,8 @@ MonoBehaviour:
   maxSpeed: 6
   speedIncreaseRate: 0.015
   startSpeed: 2.5
+  maxFarDistance: 100
+  player: {fileID: 429771650}
 --- !u!1 &1876771427
 GameObject:
   m_ObjectHideFlags: 0

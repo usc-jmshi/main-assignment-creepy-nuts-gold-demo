@@ -8,7 +8,7 @@ public class PauseScreen : MonoBehaviour
     private Label pauseTitle;
     private Button resumeButton;
     private Button mainMenuButton;
-  private Slider mouseSensitivitySlider;
+    private Slider mouseSensitivitySlider;
     private bool isPaused = false;
 
     private void OnEnable()
@@ -19,7 +19,7 @@ public class PauseScreen : MonoBehaviour
         resumeButton = root.Q<Button>("resume-button");
 
         mainMenuButton = root.Q<Button>("main-menu");
-    mouseSensitivitySlider = root.Q<Slider>("mouse-sensitivity-slider");
+        mouseSensitivitySlider = root.Q<Slider>("mouse-sensitivity-slider");
 
         if (pauseTitle != null)
             pauseTitle.text = "Paused";
@@ -62,16 +62,19 @@ public class PauseScreen : MonoBehaviour
     private void Pause()
     {
         if (pauseContainer == null) return;
+        PlayerController.Instance.canMove = false;
         isPaused = true;
         pauseContainer.style.display = DisplayStyle.Flex;
         Time.timeScale = 0f;
         UnityEngine.Cursor.lockState = CursorLockMode.None;  // unlock mouse
         UnityEngine.Cursor.visible = true;
+
     }
 
     private void Resume()
     {
         if (pauseContainer == null) return;
+        PlayerController.Instance.canMove = true;
         isPaused = false;
         pauseContainer.style.display = DisplayStyle.None;
         Time.timeScale = 1f;

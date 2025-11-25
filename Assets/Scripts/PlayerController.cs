@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -36,6 +37,7 @@ private const float LookSpeed = 0.02f;
     private float _dashRefillTimer = 0;
     private bool _canDash = true;
   private float _mouseSensitivity = 5f;
+  public bool canMove = true;
 
   public void SetSensitivity(float newVal)
   {
@@ -52,6 +54,10 @@ private const float LookSpeed = 0.02f;
   }
 
   public void Look(Vector2 dir) {
+    //Lock camera when game is paused
+    if(!canMove)
+      return;
+
     Vector2 dLook = _mouseSensitivity * LookSpeed * dir;
     _currPitchEulerAngles.x -= dLook.y;
     _currYawEulerAngles.y += dLook.x;

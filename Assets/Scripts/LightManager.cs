@@ -13,10 +13,12 @@ public class LightManager: MonoBehaviour {
   private Boolean canSwitch;
   private float timetoSwitch;
   private float switchDelay;
+  private bool canMove;
 
 public void ToggleLight()
     {
-      if (canSwitch){
+      canMove = PlayerController.Instance.canMove;
+      if (canSwitch && canMove){
         SetLightType(LightType == LightType.Red ? LightType.Blue : LightType.Red);
         DeathAnalytics.Instance?.RecordColorSwitch();
         canSwitch = false;

@@ -37,9 +37,9 @@ public class ScoreUI : MonoBehaviour
 
     private void Update()
     {
-        if (player == null || startPlatform == null || deathWall == null)
+        if (player == null || startPlatform == null || deathWall == null){
             return;
-
+        }
         CalculateDistances();
         UpdateHUD();
     }
