@@ -31,7 +31,14 @@ public class InputHandler: MonoBehaviour {
       LightManager.Instance.ToggleLight();
     }
 
-    if (Keyboard.current.shiftKey.wasPressedThisFrame) {
+        //Allowing player to see where they can dash to with indicator
+        if (Keyboard.current.spaceKey.wasPressedThisFrame || Keyboard.current.shiftKey.wasPressedThisFrame)
+        {
+            PlayerController.Instance.SlowDash();
+        }
+
+
+    if (Keyboard.current.spaceKey.wasReleasedThisFrame || Keyboard.current.shiftKey.wasReleasedThisFrame) {
       PlayerController.Instance.Dash();
     }
   }

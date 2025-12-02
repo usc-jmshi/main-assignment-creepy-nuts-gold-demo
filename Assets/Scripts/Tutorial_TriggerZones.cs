@@ -17,7 +17,7 @@ public class Tutorial_TriggerZones : MonoBehaviour
         {
             return;
         }
-        currentZPos = transform.position.z;
+        currentZPos = other.transform.position.z;
         spawnPoint.transform.position = new Vector3(spawnPoint.transform.position.x, spawnPoint.transform.position.y, currentZPos);
 
     }

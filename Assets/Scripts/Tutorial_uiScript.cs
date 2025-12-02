@@ -11,6 +11,10 @@ public class Tutorial_uiScript : MonoBehaviour{
     public int zoneInt;
     [SerializeField]
     private FogEffector fogEffector;
+    [SerializeField]
+    private CollectibleManager collectibleManager;
+    [SerializeField]
+    private GameObject scoreUI;
 
     private void OnTriggerEnter(Collider other)
     {
@@ -34,6 +38,12 @@ public class Tutorial_uiScript : MonoBehaviour{
     {
         switch (value)
         {
+            case 0:
+                {
+                    text.text = "HOLD and RELEASE SHIFT OR SPACE to dash.";
+                    break;
+                }
+
             case 1:{
                     text.text = "Move with WASD";
 
@@ -41,17 +51,17 @@ public class Tutorial_uiScript : MonoBehaviour{
                 }
                 
             case 2:{
-                    text.text = "Use SHIFT to dash";
+                    text.text = "Do quick dashes by simply pressing SHIFT or SPACE";
                     break;
                 }
 
            case 3:{
-                    text.text = "Use Left Mouse Click to change colors";
+                    text.text = "Use Left Mouse Click to reveal hidden platforms";
                     break;
                 } 
             
             case 4:{
-                    text.text = "Platforms can be stood on even without the right color";
+                    text.text = "Platforms are always standable, even without the right color";
                     break;
                 }
             case 5:
@@ -63,6 +73,8 @@ public class Tutorial_uiScript : MonoBehaviour{
                     if (fogEffector.TryGetComponent(out FogEffector _))
                     {
                         fogEffector.depleteRate = 3;
+                        collectibleManager.health = 75;
+                        
                         fogEffector.StartDepletion();
                         Debug.Log("Changed to 3 deplete");
                     }
@@ -71,17 +83,54 @@ public class Tutorial_uiScript : MonoBehaviour{
             case 6:
                 {
                     //Tutorial for showing off collectables increase view distance
-                    text.text = "Collect orbs to refill your Health and see far again";
+                    text.text = "Collect Health Boxes to refill your Health and see far again";
                     break;
                 }
             case 7:
                 {
-                    text.text = "Enemies ahead. Avoid them or be thrown!";
+                    text.text = "Enemies ahead. Avoid them or be thrown off!";
                     break;
                 }
             case 8:
                 {
-                    text.text = "Its coming. Reach the end";
+                    text.text = "Its coming behind you. Reach the end";
+                    if (fogEffector.TryGetComponent(out FogEffector _))
+                    {
+                        fogEffector.depleteRate = 3;
+                        collectibleManager.health = 100;
+                        
+                        fogEffector.StartDepletion();
+                        Debug.Log("Changed to 3 deplete");
+                    }
+                    if (scoreUI != null)
+                    {
+                        scoreUI.SetActive(true);
+                        scoreUI.GetComponent<ScoreUI>().time = 0;
+                        scoreUI.GetComponent<ScoreUI>().maxDistance = 0;
+                        scoreUI.GetComponent<ScoreUI>().distanceTraveled = 0;
+                        scoreUI.GetComponent<ScoreUI>().StartStopTimer();
+
+                    }
+                    break;
+                }
+            case 9:
+                {
+                    text.text = "Use dashes and color switch to reach the end";
+                    break;
+                }
+            case 10:
+                {
+                    text.text = "Collect Dash Capsules to gain another dash";
+                    break;
+                }
+            case 11:
+                {
+                    text.text = "Use both Collectables to reach the end safely";
+                    break;
+                }
+            case 12:
+                {
+                    text.text = "Be careful. Enemies will blow you back";
                     break;
                 }
             case -1:

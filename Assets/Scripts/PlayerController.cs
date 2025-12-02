@@ -39,6 +39,9 @@ private const float LookSpeed = 0.02f;
   private float _mouseSensitivity = 5f;
   public bool canMove = true;
 
+  public GameObject dashIndicator;
+  private GameObject dashInstance;
+
   public void SetSensitivity(float newVal)
   {
     _mouseSensitivity = newVal;
@@ -69,11 +72,27 @@ private const float LookSpeed = 0.02f;
     transform.localRotation = _currYawRot;
   }
 
-  // TODO: add cooldown or ammunition replenished by platforms?
+  public void SlowDash()
+    {
+      if (!_canDash || _dashCoroutine != null || _dashesLeft == 0) {
+        return;
+      }
+      dashInstance = Instantiate(dashIndicator, transform.position, Quaternion.identity);
+
+      DashIndicatorBehavior dashInstanceScript = dashInstance.GetComponent<DashIndicatorBehavior>();
+      dashInstanceScript.player = transform;
+    }
+
+
   public void Dash() {
     if (!_canDash || _dashCoroutine != null || _dashesLeft == 0) {
       return;
     }
+
+    if (dashInstance)
+        {
+            Destroy(dashInstance) ;
+        }
 
     _dashesLeft--;
     DeathAnalytics.Instance?.RecordDash();

@@ -43,6 +43,9 @@ public class DeathScreenUI : MonoBehaviour
         Time.timeScale = 0f;
         distanceText.text = distance.ToString("0");
         timeText.text = time.ToString("0.00");
+        
+        float score = distance / time * 100f + (distance - time);
+        scoreText.text = score.ToString("0");
     }
 
     public void ReturntoMainMenu()

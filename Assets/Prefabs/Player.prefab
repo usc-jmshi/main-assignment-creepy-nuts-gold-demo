@@ -231,6 +231,8 @@ MonoBehaviour:
   moveAccelerateRate: 0.5
   _currentMoveSpeed: 0
   _pitchTransform: {fileID: 3842571888312680111}
+  canMove: 1
+  dashIndicator: {fileID: 7091783853529080296, guid: 37cb953186c1aca48b06045ed1039d31, type: 3}
 --- !u!114 &4697932830486046811
 MonoBehaviour:
   m_ObjectHideFlags: 0
