@@ -1,0 +1,99 @@
+/* === GENERIC BUTTON STYLE === */
+.button {
+    width: 300px;
+    height: 60px;
+
+    margin-top: 10px;
+    padding: 12px 20px;
+
+    border-radius: 8px;
+    border-width: 2px;
+    border-color: #00BCD4;
+    border-style: solid;
+
+    background-color: rgba(0,0,0,0.4);
+
+    unity-font-style: bold;
+    font-size: 26px;
+    color: white;
+    text-align: center;
+
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* === HOVER EFFECT === */
+.button:hover {
+    background-color: rgba(0, 188, 212, 0.25);
+    border-color: #00E5FF;
+    cursor: pointer;
+}
+
+/* === PRESSED EFFECT === */
+.button:active {
+    background-color: rgba(0, 188, 212, 0.45);
+    border-color: #FFFFFF;
+    scale: 0.97; /* light shrink feedback */
+}
+
+/* === TITLE TEXT === */
+#title-label {
+    font-size: 42px;
+    unity-font-style: bold;
+    color: white;
+    margin-bottom: 25px;
+    text-shadow: 0px 0px 6px #00E5FF;
+}
+
+/* === MENU PANEL PLACEMENT === */
+#menu-panel {
+    position: absolute;
+    top: 80%;
+    left: 50%;
+    translate: -50% -50%;
+
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    gap: 40px; /* increased button spacing */
+}
+
+/* === BACKGROUND FIT === */
+#background {
+    position: absolute;
+    top: 0; bottom: 0; left: 0; right: 0;
+    background-image: url("project://database/Assets/UI/Images/ChronoShift.png");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.9; /* slight fade lets UI pop */
+}
+
+/* === TUTORIAL PANEL === */
+#tutorial-panel {
+    position: absolute;
+    top: 80%;
+    left: 50%;
+    translate: -50% -50%;
+    align-items: center;
+
+    padding: 16px;
+    background-color: rgba(0,0,0,0.65);
+    border: 2px solid #00BCD4;
+    border-radius: 10px;
+
+    display: none; /* hidden by default */
+    flex-direction: column;
+    gap: 20px;
+}
+
+#tutorial-row {
+    flex-direction: row;
+    justify-content: center;
+    gap: 30px;
+}
+
+#tutorial-title {
+    font-size: 28px;
+    unity-font-style: bold;
+    color: white;
+    margin-bottom: 16px;
+}

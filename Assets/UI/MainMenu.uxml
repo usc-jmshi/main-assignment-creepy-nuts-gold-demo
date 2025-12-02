@@ -1,0 +1,35 @@
+<ui:UXML xmlns:ui="UnityEngine.UIElements" xmlns:uie="UnityEditor.UIElements">
+    <Style src="project://database/Assets/UI/MainMenu.uss" />
+
+    <!-- FULLSCREEN BACKGROUND -->
+    <ui:VisualElement name="background"/>
+
+    <!-- MAIN MENU PANEL -->
+    <ui:VisualElement name="menu-panel" style="flex-direction: row; gap: 20px; justify-content: flex-end;">
+
+        <ui:Button name="play-button" class="button" text="Play" />
+        <ui:Button name="tutorial-button" class="button" text="Tutorial" />
+        <ui:Button name="quit-button" class="button" text="Quit" />
+
+    </ui:VisualElement>
+
+    <!-- TUTORIAL SUBMENU (initially hidden) -->
+    <ui:VisualElement name="tutorial-panel">
+
+        <ui:Label name="tutorial-title" text="Tutorial Levels" />
+
+        <!-- ROW OF 3 TUTORIAL BUTTONS -->
+        <ui:VisualElement name="tutorial-buttons-row" style="flex-direction: row; gap: 20px; justify-content: center; align-items: center;">
+            <ui:Button name="tutorial1-button" class="button" text="Tutorial 1" />
+            <ui:Button name="tutorial2-button" class="button" text="Tutorial 2" />
+            <ui:Button name="tutorial3-button" class="button" text="Tutorial 3" />
+        </ui:VisualElement>
+
+        <!-- BACK BUTTON AS ITS OWN ROW -->
+        <ui:VisualElement name="back-row" style="flex-direction: row; justify-content: center; margin-top: 20px;">
+            <ui:Button name="back-button" class="button" text="Back" />
+        </ui:VisualElement>
+
+    </ui:VisualElement>
+
+</ui:UXML>
