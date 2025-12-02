@@ -31,7 +31,7 @@ public class InputHandler: MonoBehaviour {
       LightManager.Instance.ToggleLight();
     }
 
-    if (Keyboard.current.shiftKey.wasPressedThisFrame) {
+    if (Keyboard.current.spaceKey.wasPressedThisFrame) {
       PlayerController.Instance.Dash();
     }
   }

@@ -41,7 +41,7 @@ public class Tutorial_uiScript : MonoBehaviour{
                 }
                 
             case 2:{
-                    text.text = "Use SHIFT to dash";
+                    text.text = "Use SPACE to dash";
                     break;
                 }
 
