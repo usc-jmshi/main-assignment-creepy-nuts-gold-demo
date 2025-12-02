@@ -9,7 +9,7 @@
             </ui:VisualElement>
             <ui:VisualElement class="legend-row">
                 <ui:Label text="Dash" class="legend-action" />
-                <ui:Label text="Left Shift" class="legend-key" />
+                <ui:Label text="Space" class="legend-key" />
             </ui:VisualElement>
             <ui:VisualElement class="legend-row">
                 <ui:Label text="Chrono Shift" class="legend-action" />
