@@ -14,6 +14,7 @@ public class PlatformManager: MonoBehaviour {
   private Platform _platformPrefab;
 
   private readonly List<Platform> _platforms = new();
+  private readonly List<Platform> _altPlatforms = new();
 
   public void CreatePlatforms(int currIndex) {
     for (int i = _platforms.Count - currIndex - 1; i < Lead; i++) {
@@ -48,7 +49,19 @@ public class PlatformManager: MonoBehaviour {
             {
                 CollectibleManager.Instance.CreateCollectible(1, platform.transform.position + Vector3.up * 0.5f);
             }    
-        }      
+        }
+
+    Platform altPlatform = Instantiate(_platformPrefab);
+    altPlatform.SetLightType((LightType)Random.Range(0, Enum.GetValues(typeof(LightType)).Length));
+    altPlatform.Index = _altPlatforms.Count;
+    altPlatform.transform.SetParent(transform);
+    altPlatform.transform.localPosition = new(
+      -platform.transform.localPosition.x,
+      platform.transform.localPosition.y,
+      platform.transform.localPosition.z + 4 * (Random.value - 0.5f) * platform.transform.lossyScale.z
+    );
+    altPlatform.name = $"AltPlatform{altPlatform.Index}";
+    _altPlatforms.Add(altPlatform);
   }
 
   private float GetNextXPos(Platform platform) {
@@ -87,8 +100,13 @@ public class PlatformManager: MonoBehaviour {
     {
       Destroy(platform.gameObject);
     }
+    foreach(Platform altPlatform in _altPlatforms)
+    {
+      Destroy(altPlatform.gameObject);
+    }
 
     _platforms.Clear();
+    _altPlatforms.Clear();
     CreatePlatforms(-1);
   }
 
