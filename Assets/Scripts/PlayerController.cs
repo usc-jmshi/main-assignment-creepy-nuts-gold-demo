@@ -15,6 +15,7 @@ private const float LookSpeed = 0.02f;
     [SerializeField] public float maxMoveSpeed = 10f;
     [SerializeField] public float moveAccelerateRate = 0.5f;
     [SerializeField] public float _currentMoveSpeed;
+  [SerializeField] public AudioSource _dashSFX;
   //private const float JumpSpeed = 5f;
   private const float VLookLimit = 60f;
   private const float DashDuration = 0.1f;
@@ -86,6 +87,11 @@ private const float LookSpeed = 0.02f;
             StopCoroutine(_dashRefillCoroutine);
         }
         _dashRefillCoroutine = StartCoroutine(DashRefillCoroutine());
+    if (_dashSFX.isPlaying)
+    {
+      _dashSFX.Stop();
+    }
+    _dashSFX.Play();
     }
 
   private IEnumerator DashCoroutine() {
